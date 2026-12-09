@@ -1,0 +1,1250 @@
+:root {
+  --bg-main: #f4f4f6;
+  --bg-card: #ffffff;
+  --text-dark: #2b274b;
+  --text-muted: #686485;
+  --teal: #56b4b0;
+  --pink: #f4a4b4;
+  --yellow: #fbd63c;
+  --purple: #b589c6;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: "Nunito", sans-serif;
+  /* font-family: "Nunito", sans-serif; */
+  scroll-behavior: smooth;
+}
+
+body {
+  background-color: var(--bg-main);
+  color: var(--text-dark);
+  line-height: 1.6;
+  overflow-x: hidden;
+}
+
+h1,
+h2,
+.logo {
+  font-family: "Neucha", cursive;
+  letter-spacing: 1.5px;
+}
+
+/* h1,
+h2,
+.logo {
+  font-family: "Caveat", cursive;
+  letter-spacing: 1px;
+} */
+
+a {
+  text-decoration: none;
+  color: inherit;
+}
+
+.blob-bg {
+  position: relative;
+  overflow: hidden;
+}
+
+.blob-bg::before {
+  content: "";
+  position: absolute;
+  width: 350px;
+  height: 350px;
+  background: var(--pink);
+  opacity: 0.25;
+  border-radius: 40% 60% 70% 30% / 40% 50% 60% 50%;
+  top: -80px;
+  left: -100px;
+  z-index: 0;
+  pointer-events: none;
+}
+
+.blob-bg::after {
+  content: "";
+  position: absolute;
+  width: 400px;
+  height: 400px;
+  background: var(--teal);
+  opacity: 0.2;
+  border-radius: 60% 40% 30% 70% / 60% 30% 70% 40%;
+  bottom: -100px;
+  right: -100px;
+  z-index: 0;
+  pointer-events: none;
+}
+
+header {
+  position: fixed;
+  top: 0;
+  width: 100%;
+  background: rgba(244, 244, 246, 0.92);
+  backdrop-filter: blur(10px);
+  padding: 15px 6%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  z-index: 1000;
+  border-bottom: 2px solid rgba(86, 180, 176, 0.2);
+}
+
+.logo {
+  font-size: 2rem;
+  font-weight: bold;
+  color: var(--teal);
+  text-transform: uppercase;
+}
+
+nav ul {
+  display: flex;
+  list-style: none;
+  gap: 28px;
+  font-weight: 700;
+}
+
+nav a:hover {
+  color: var(--teal);
+  transition: 0.3s;
+}
+
+.btn-small {
+  padding: 10px 22px;
+  background: var(--teal);
+  color: white;
+  border-radius: 30px;
+  font-weight: 700;
+  font-size: 0.95rem;
+  transition: 0.3s;
+  box-shadow: 0 4px 12px rgba(86, 180, 176, 0.3);
+}
+
+.btn-small:hover {
+  background: var(--text-dark);
+  transform: translateY(-2px);
+}
+
+.hero {
+  min-height: 92vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  padding: 120px 20px 60px;
+  position: relative;
+}
+
+.hero-badge {
+  background: var(--yellow);
+  color: var(--text-dark);
+  padding: 6px 18px;
+  border-radius: 20px;
+  font-weight: 800;
+  font-size: 0.9rem;
+  margin-bottom: 20px;
+  transform: rotate(-2deg);
+  box-shadow: 3px 3px 0px rgba(43, 39, 75, 0.15);
+  z-index: 1;
+}
+
+.hero h1 {
+  font-size: 4rem;
+  margin-bottom: 20px;
+  line-height: 1.1;
+  color: var(--text-dark);
+  z-index: 1;
+}
+
+.hero h1 span {
+  color: var(--teal);
+}
+
+.hero p {
+  font-size: 1.2rem;
+  color: var(--text-muted);
+  max-width: 620px;
+  margin-bottom: 35px;
+  z-index: 1;
+}
+
+.btn-main {
+  padding: 16px 38px;
+  font-size: 1.1rem;
+  font-weight: 800;
+  background: var(--teal);
+  border: none;
+  border-radius: 35px;
+  color: white;
+  cursor: pointer;
+  box-shadow: 0 8px 20px rgba(86, 180, 176, 0.35);
+  transition: 0.3s;
+  z-index: 1;
+  display: inline-block;
+}
+
+.btn-main:hover {
+  background: var(--purple);
+  transform: translateY(-3px);
+}
+
+section {
+  padding: 80px 8%;
+  position: relative;
+}
+
+h2 {
+  text-align: center;
+  font-size: 3rem;
+  margin-bottom: 50px;
+  color: var(--text-dark);
+  position: relative;
+  z-index: 1;
+}
+
+.styles-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(310px, 1fr));
+  gap: 35px;
+  max-width: 1050px;
+  margin: 0 auto;
+}
+
+.style-card {
+  background: var(--bg-card);
+  padding: 40px;
+  border-radius: 28px;
+  box-shadow: 0 10px 30px rgba(43, 39, 75, 0.06);
+  transition: transform 0.3s;
+  border: 3px solid transparent;
+}
+
+.style-card:hover {
+  transform: translateY(-8px);
+}
+
+.style-card.hustle {
+  border-color: var(--pink);
+}
+.style-card.wcs {
+  border-color: var(--teal);
+}
+.style-card h3 {
+  font-family: "Neucha", cursive;
+  font-size: 2.2rem;
+  margin-bottom: 15px;
+}
+
+.hustle h3 {
+  color: #d86c82;
+}
+.wcs h3 {
+  color: var(--teal);
+}
+
+.style-card ul {
+  margin-top: 20px;
+  padding-left: 20px;
+  color: var(--text-muted);
+}
+
+.style-card li {
+  margin-bottom: 10px;
+}
+
+.filter-buttons {
+  display: flex;
+  justify-content: center;
+  gap: 12px;
+  margin-bottom: 35px;
+  flex-wrap: wrap;
+  position: relative;
+  z-index: 1;
+}
+
+.filter-btn {
+  padding: 10px 24px;
+  background: var(--bg-card);
+  border: 2px solid var(--teal);
+  color: var(--text-dark);
+  border-radius: 25px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+.filter-btn.active,
+.filter-btn:hover {
+  background: var(--teal);
+  color: white;
+}
+
+.schedule-list {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  max-width: 850px;
+  margin: 0 auto;
+  position: relative;
+  z-index: 1;
+}
+
+.schedule-item {
+  background: var(--bg-card);
+  padding: 22px 30px;
+  border-radius: 22px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 15px;
+  box-shadow: 0 6px 20px rgba(43, 39, 75, 0.04);
+  border-left: 8px solid var(--yellow);
+}
+
+.schedule-item[data-style="wcs"] {
+  border-left-color: var(--teal);
+}
+.schedule-item[data-style="hustle"] {
+  border-left-color: var(--pink);
+}
+.schedule-item[data-style="all"] {
+  border-left-color: var(--purple);
+}
+
+.tag {
+  padding: 5px 14px;
+  border-radius: 15px;
+  font-size: 0.85rem;
+  font-weight: 800;
+  display: inline-block;
+  margin-bottom: 5px;
+}
+
+.tag-hustle {
+  background: rgba(244, 164, 180, 0.35);
+  color: #b5455c;
+}
+.tag-wcs {
+  background: rgba(86, 180, 176, 0.25);
+  color: #2b7a77;
+}
+.tag-party {
+  background: rgba(181, 137, 198, 0.3);
+  color: #6c3b80;
+}
+
+.time-badge {
+  font-weight: 800;
+  font-size: 1.1rem;
+  background: var(--bg-main);
+  padding: 8px 16px;
+  border-radius: 15px;
+  color: var(--text-dark);
+}
+
+.pricing-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 25px;
+  max-width: 950px;
+  margin: 0 auto;
+}
+
+.price-card {
+  background: var(--bg-card);
+  padding: 35px;
+  border-radius: 26px;
+  text-align: center;
+  box-shadow: 0 8px 25px rgba(43, 39, 75, 0.05);
+}
+
+.price-card.highlight {
+  background: #fffdf5;
+  border: 3px solid var(--yellow);
+}
+
+.price {
+  font-family: "Neucha", cursive;
+  font-size: 2.8rem;
+  color: var(--teal);
+  margin: 15px 0;
+}
+
+.signup-box {
+  background: var(--bg-card);
+  max-width: 580px;
+  margin: 0 auto;
+  padding: 45px;
+  border-radius: 30px;
+  text-align: center;
+  box-shadow: 0 12px 35px rgba(43, 39, 75, 0.07);
+  border: 3px solid var(--purple);
+}
+
+form {
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+  margin-top: 25px;
+}
+
+input,
+select {
+  padding: 15px 20px;
+  border-radius: 16px;
+  border: 2px solid #e2e2ea;
+  background: var(--bg-main);
+  color: var(--text-dark);
+  font-size: 1rem;
+  font-weight: 600;
+}
+
+input:focus,
+select:focus {
+  outline: none;
+  border-color: var(--teal);
+  background: white;
+}
+
+footer {
+  text-align: center;
+  padding: 50px 20px;
+  background: var(--text-dark);
+  color: #e4e4ec;
+  font-size: 0.95rem;
+}
+
+footer .logo {
+  color: var(--yellow);
+  margin-bottom: 10px;
+  display: inline-block;
+}
+
+@media (max-width: 768px) {
+  .hero h1 {
+    font-size: 2.8rem;
+  }
+  nav ul {
+    display: none;
+  }
+  section {
+    padding: 60px 5%;
+  }
+  .schedule-item {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+}
+/* .hero-bg-couple {
+  position: absolute;
+  right: 3%;
+  bottom: 0;
+  height: 82%;
+  max-height: 620px;
+  pointer-events: none;
+  z-index: 0;
+  mix-blend-mode: multiply;
+  opacity: 0.16;
+}
+
+@media (max-width: 900px) {
+  .hero-bg-couple {
+    height: 55%;
+    right: -5%;
+    opacity: 0.1;
+  }
+} */
+/* Убеждаемся, что секции удерживают картинки внутри себя */
+/* Убеждаемся, что секции удерживают картинки внутри себя */
+/* Удерживаем картинки внутри своих секций */
+/* Удерживаем картинки внутри своих секций */
+.hero,
+#schedule,
+#signup {
+  position: relative !important;
+  overflow: hidden !important;
+}
+
+/* Общие правила для всех 4 фоновых картинок */
+.hero img,
+#schedule img,
+#signup img {
+  position: absolute !important;
+  pointer-events: none !important;
+  z-index: 0 !important;
+  filter: brightness(1.12) contrast(1.18) !important;
+  mix-blend-mode: multiply !important;
+  height: auto !important;
+}
+
+/* 1. Верхний блок СЛЕВА */
+.hero img:first-of-type {
+  left: 1% !important;
+  right: auto !important;
+  bottom: 2% !important;
+  top: 20% !important;
+  width: 780px !important;
+  max-width: 42vw !important;
+}
+
+/* 2. Верхний блок СПРАВА */
+.hero img:nth-of-type(2) {
+  right: 1% !important;
+  left: auto !important;
+  top: -20% !important;
+  bottom: auto !important;
+  width: 820px !important;
+  max-width: 48vw !important;
+}
+
+/* 3. Средний блок (Расписание) — СПРАВА, ЗЕРКАЛЬНО и ВЫСОКО ПОДНЯТА
+#schedule img {
+  right: -2% !important;
+  left: auto !important;
+  top: -70px !important;
+  bottom: auto !important;
+  width: 840px !important;
+  max-width: 54vw !important;
+  transform: scaleX(-1) !important; */
+/* } */
+
+/* 3. Средний блок (Расписание) — СПРАВА, ЗЕРКАЛЬНО, ВЫШЕ и ПРАВЕЕ */
+#schedule img {
+  right: -5% !important; /* Сдвигаем заметно правее к краю экрана */
+  left: auto !important;
+  top: -30px !important; /* Поднимаем еще выше к заголовку */
+  bottom: auto !important;
+  width: 740px !important;
+  max-width: 54vw !important;
+  transform: scaleX(-1) !important;
+}
+
+/* 4. Нижний блок (Запись) — СЛЕВА */
+/* #signup img {
+  left: 2% !important;
+  right: auto !important;
+  top: -30% !important;
+  bottom: auto !important;
+  width: 900px !important;
+  max-width: 44vw !important;
+} */
+
+/* 4. Нижний блок (Запись) — СЛЕВА */
+#signup img:first-of-type {
+  left: 2% !important;
+  right: auto !important;
+  top: -20% !important;
+  bottom: auto !important;
+  width: 860px !important;
+  max-width: 40vw !important;
+}
+
+/* 5. Нижний блок (Запись) — СПРАВА (дубликат верхней правой пары) */
+#signup img:nth-of-type(2) {
+  right: 1% !important;
+  left: auto !important;
+  bottom: -10px !important;
+  top: -20% !important;
+  width: 900px !important;
+  max-width: 42vw !important;
+}
+
+/* Весь текст и карточки поверх картинок */
+.hero > *:not(img),
+#schedule > *:not(img),
+#signup > *:not(img) {
+  position: relative;
+  z-index: 2;
+}
+
+@media (max-width: 768px) {
+  .hero img:first-of-type,
+  #schedule img,
+  #signup img {
+    display: none !important;
+  }
+  .hero img:nth-of-type(2) {
+    width: 300px !important;
+    max-width: 78vw !important;
+    top: auto !important;
+    bottom: 2% !important;
+    right: -5% !important;
+    opacity: 0.25 !important;
+  }
+}
+
+/* Контейнер для соцсетей и кнопки в шапке */
+.header-actions {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+}
+
+.social-links {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.social-links a {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  background: var(--bg-card);
+  color: var(--text-dark);
+  box-shadow: 0 3px 10px rgba(43, 39, 75, 0.08);
+  transition: all 0.25s ease;
+}
+
+.social-links a:hover {
+  background: var(--teal);
+  color: white;
+  transform: translateY(-2px);
+}
+
+/* Кнопки соцсетей в подвале */
+.footer-socials {
+  display: flex;
+  justify-content: center;
+  gap: 14px;
+  margin-top: 20px;
+  flex-wrap: wrap;
+}
+
+.social-pill {
+  padding: 8px 20px;
+  border-radius: 25px;
+  border: 2px solid var(--teal);
+  color: var(--yellow);
+  font-weight: 700;
+  font-size: 0.9rem;
+  transition: all 0.25s ease;
+}
+
+.social-pill:hover {
+  background: var(--teal);
+  color: white;
+  transform: translateY(-2px);
+}
+
+@media (max-width: 768px) {
+  .social-links {
+    gap: 6px;
+  }
+  .social-links a {
+    width: 32px;
+    height: 32px;
+  }
+}
+
+/* Плавающая панель соцсетей по центру правого края экрана */
+.floating-socials {
+  position: fixed;
+  right: 16px;
+  top: 50%;
+  transform: translateY(-50%);
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  z-index: 999; /* Поверх всех картинок и текста */
+  background: rgba(255, 255, 255, 0.85);
+  backdrop-filter: blur(8px);
+  padding: 10px 8px;
+  border-radius: 30px;
+  box-shadow: 0 8px 25px rgba(43, 39, 75, 0.12);
+  border: 2px solid rgba(86, 180, 176, 0.25);
+}
+
+.floating-socials a {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background: var(--bg-main);
+  color: var(--text-dark);
+  transition: all 0.25s ease;
+}
+
+.floating-socials a:hover {
+  background: var(--teal);
+  color: white;
+  transform: scale(1.1);
+}
+
+/* На узких телефонах делаем кнопки компактнее и прижимаем ближе к краю */
+@media (max-width: 768px) {
+  .floating-socials {
+    right: 8px;
+    padding: 8px 6px;
+    gap: 8px;
+  }
+  .floating-socials a {
+    width: 34px;
+    height: 34px;
+  }
+}
+
+/* Подзаголовок для секций */
+.section-subtitle {
+  text-align: center;
+  max-width: 650px;
+  margin: -30px auto 45px;
+  color: var(--text-muted);
+  font-size: 1.1rem;
+}
+
+/* --- КАРТОЧКИ ПРЕПОДАВАТЕЛЕЙ (с выезжающим текстом при наведении) --- */
+.teachers-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+  gap: 35px;
+  max-width: 1050px;
+  margin: 0 auto;
+}
+
+.teacher-card {
+  position: relative;
+  height: 440px; /* Фиксированная высота всей карточки */
+  background: var(--bg-card);
+  border-radius: 28px;
+  overflow: hidden;
+  box-shadow: 0 10px 30px rgba(43, 39, 75, 0.08);
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+  border: 3px solid transparent;
+  cursor: pointer;
+}
+
+.teacher-card:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 16px 35px rgba(43, 39, 75, 0.16);
+}
+
+.teacher-card.hustle-border {
+  border-color: var(--pink);
+}
+
+.teacher-card.wcs-border {
+  border-color: var(--teal);
+}
+
+/* Фото занимает 100% площади карточки */
+.teacher-photo {
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+}
+
+.teacher-photo img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center top;
+  transition: transform 0.5s ease;
+}
+
+.teacher-card:hover .teacher-photo img {
+  transform: scale(1.06);
+}
+
+/* Плашка с именем и описанием поверх фото внизу (БЕЗ градиента в покое) */
+.teacher-info {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  padding: 20px 26px;
+  background: transparent;
+  color: white;
+  transition: background 0.35s ease, padding 0.35s ease;
+}
+
+.teacher-info h3 {
+  font-family: "Neucha", cursive;
+  font-size: 2.2rem;
+  margin: 6px 0 0;
+  color: var(--yellow);
+  /* Четкая тень, чтобы имена читались на чистом фото без затемнения */
+  text-shadow: 0 2px 10px rgba(43, 39, 75, 0.9), 0 1px 3px rgba(0, 0, 0, 0.8);
+}
+
+/* Текст описания скрыт по умолчанию */
+.teacher-info p {
+  color: rgba(255, 255, 255, 0.95);
+  font-size: 0.96rem;
+  line-height: 1.5;
+  max-height: 0;
+  opacity: 0;
+  margin-top: 0;
+  overflow: hidden;
+  transition: max-height 0.45s ease, opacity 0.35s ease, margin-top 0.35s ease;
+}
+
+/* При наведении появляется сплошная полупрозрачная подложка и раскрывается текст */
+.teacher-card:hover .teacher-info {
+  background: rgba(43, 39, 75, 0.92);
+  backdrop-filter: blur(6px);
+  padding: 24px 26px;
+}
+
+.teacher-card:hover .teacher-info h3 {
+  text-shadow: none;
+}
+
+.teacher-card:hover .teacher-info p {
+  max-height: 220px;
+  opacity: 1;
+  margin-top: 12px;
+}
+
+@media (max-width: 768px) {
+  .teacher-card {
+    height: 390px;
+  }
+}
+
+/* --- ГАЛЕРЕЯ ЗАЛА --- */
+.hall-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 25px;
+  max-width: 1100px;
+  margin: 0 auto;
+}
+
+.hall-item {
+  border-radius: 24px;
+  overflow: hidden;
+  height: 260px;
+  box-shadow: 0 8px 25px rgba(43, 39, 75, 0.08);
+  border: 3px solid white;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.hall-item:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 14px 30px rgba(86, 180, 176, 0.25);
+}
+
+.hall-item img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.4s ease;
+}
+
+.hall-item:hover img {
+  transform: scale(1.05);
+}
+
+@media (max-width: 768px) {
+  .teacher-photo {
+    height: 260px;
+  }
+  .hall-item {
+    height: 220px;
+  }
+}
+
+/* --- БЛОК ЧАСТЫХ ВОПРОСОВ (FAQ) --- */
+.faq-list {
+  max-width: 820px;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.faq-item {
+  background: var(--bg-card);
+  border-radius: 22px;
+  padding: 20px 28px;
+  box-shadow: 0 6px 20px rgba(43, 39, 75, 0.05);
+  border: 2px solid transparent;
+  transition: all 0.3s ease;
+}
+
+.faq-item[open] {
+  border-color: var(--teal);
+  box-shadow: 0 10px 28px rgba(86, 180, 176, 0.15);
+}
+
+.faq-item summary {
+  font-weight: 800;
+  font-size: 1.12rem;
+  color: var(--text-dark);
+  cursor: pointer;
+  list-style: none; /* Убираем стандартный треугольник браузера */
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 15px;
+}
+
+/* Убираем стандартный маркер в Safari/Chrome */
+.faq-item summary::-webkit-details-marker {
+  display: none;
+}
+
+/* Рисуем аккуратный фирменный плюсик справа */
+.faq-item summary::after {
+  content: "+";
+  font-size: 1.6rem;
+  font-weight: 700;
+  color: var(--teal);
+  line-height: 1;
+  transition: transform 0.3s ease, color 0.3s ease;
+  flex-shrink: 0;
+}
+
+/* При открытии плюсик поворачивается в крестик */
+.faq-item[open] summary::after {
+  transform: rotate(45deg);
+  color: var(--pink);
+}
+
+.faq-item p {
+  margin-top: 14px;
+  padding-top: 14px;
+  border-top: 1px solid rgba(43, 39, 75, 0.08);
+  color: var(--text-muted);
+  font-size: 0.98rem;
+  line-height: 1.6;
+}
+
+/* Кнопка прямой связи в Telegram под формой записи */
+.direct-tg {
+  margin-top: 22px;
+  padding-top: 18px;
+  border-top: 2px dashed rgba(43, 39, 75, 0.1);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+}
+
+.direct-tg span {
+  font-size: 0.9rem;
+  color: var(--text-muted);
+}
+
+.btn-tg {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 12px 26px;
+  border-radius: 30px;
+  background: #24a1de; /* Фирменный голубой цвет Telegram */
+  color: white;
+  font-weight: 800;
+  font-size: 0.95rem;
+  box-shadow: 0 6px 18px rgba(36, 161, 222, 0.28);
+  transition: all 0.25s ease;
+}
+
+.btn-tg:hover {
+  background: #1c8ec7;
+  transform: translateY(-2px);
+  box-shadow: 0 10px 24px rgba(36, 161, 222, 0.38);
+}
+
+/* --- СТРАНИЦА "НАШИ МЕРОПРИЯТИЯ" (ВОДЯНОЙ ЗНАК) --- */
+.events-placeholder {
+  position: relative;
+  min-height: 82vh; /* Занимает почти весь экран по высоте */
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 60px 20px;
+  overflow: hidden;
+}
+
+/* Гигантский вопросительный знак на фоне */
+.watermark-question {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -52%) rotate(-8deg);
+  font-family: "Neucha", cursive;
+  font-size: 75vh; /* Огромный размер во всю высоту экрана */
+  line-height: 1;
+  color: var(--teal);
+  opacity: 0.12; /* Полупрозрачный эффект водяного знака */
+  pointer-events: none;
+  user-select: none;
+  z-index: 0;
+}
+
+.events-content {
+  position: relative;
+  z-index: 2;
+  max-width: 640px;
+}
+
+.events-content h1 {
+  font-size: 4rem;
+  margin-bottom: 20px;
+  color: var(--text-dark);
+}
+
+.events-content p {
+  font-size: 1.15rem;
+  color: var(--text-muted);
+  margin-bottom: 35px;
+  line-height: 1.6;
+}
+
+@media (max-width: 768px) {
+  .watermark-question {
+    font-size: 55vh;
+  }
+  .events-content h1 {
+    font-size: 2.8rem;
+  }
+}
+
+/* --- ИНТЕРАКТИВНАЯ КАРТА В ПОДВАЛЕ --- */
+.map-container {
+  max-width: 760px;
+  margin: 24px auto 20px;
+  border-radius: 24px;
+  overflow: hidden;
+  border: 3px solid var(--teal);
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.25);
+  line-height: 0; /* Убирает лишний отступ под iframe */
+}
+
+.btn-map {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 12px 28px;
+  border-radius: 30px;
+  background: var(--yellow);
+  color: var(--text-dark);
+  font-weight: 800;
+  font-size: 0.98rem;
+  box-shadow: 0 6px 20px rgba(251, 214, 60, 0.25);
+  transition: all 0.25s ease;
+}
+
+.btn-map:hover {
+  background: #ffe05c;
+  transform: translateY(-2px);
+  box-shadow: 0 10px 25px rgba(251, 214, 60, 0.38);
+}
+
+@media (max-width: 768px) {
+  .map-container iframe {
+    height: 220px;
+  }
+}
+
+/* --- МОБИЛЬНОЕ МЕНЮ (БУРГЕР) --- */
+.header-right {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.burger-btn {
+  display: none; /* На компьютере скрыто */
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  gap: 5px;
+  width: 42px;
+  height: 42px;
+  background: var(--bg-card);
+  border: 2px solid var(--teal);
+  border-radius: 12px;
+  cursor: pointer;
+  padding: 0;
+  z-index: 1001;
+}
+
+.burger-btn span {
+  display: block;
+  width: 22px;
+  height: 2.5px;
+  background: var(--text-dark);
+  border-radius: 2px;
+  transition: all 0.3s ease;
+}
+
+/* Анимация превращения полосок в крестик при открытии */
+.burger-btn.active span:nth-child(1) {
+  transform: translateY(7.5px) rotate(45deg);
+}
+.burger-btn.active span:nth-child(2) {
+  opacity: 0;
+}
+.burger-btn.active span:nth-child(3) {
+  transform: translateY(-7.5px) rotate(-45deg);
+}
+
+/* Адаптация шапки под экраны телефонов и узких планшетов
+@media (max-width: 850px) {
+  header {
+    padding: 12px 16px;
+  }
+
+  .logo {
+    font-size: 1.8rem;
+  }
+
+  .btn-small {
+    padding: 8px 14px;
+    font-size: 0.82rem;
+  }
+
+  .burger-btn {
+    display: flex; Показываем кнопку на мобильных
+  }
+
+  header nav {
+    position: absolute;
+    top: 100%;
+    left: 0;
+    right: 0;
+    background: rgba(255, 255, 255, 0.98);
+    backdrop-filter: blur(10px);
+    padding: 0 20px;
+    max-height: 0;
+    overflow: hidden;
+    box-shadow: 0 15px 30px rgba(43, 39, 75, 0.12);
+    border-bottom: 3px solid transparent;
+    transition: max-height 0.35s ease, padding 0.35s ease,
+      border-color 0.35s ease;
+    z-index: 1000;
+  }
+
+  Открытое состояние выпадающего меню
+  header nav.open {
+    max-height: 360px;
+    padding: 20px;
+    border-bottom-color: var(--teal);
+  }
+
+  header nav ul {
+    flex-direction: column;
+    align-items: center;
+    gap: 16px;
+  }
+
+  header nav ul li a {
+    font-size: 1.15rem;
+    display: block;
+    padding: 6px 12px;
+  }
+} */
+@media (max-width: 850px) {
+  header {
+    padding: 12px 16px !important;
+    position: relative !important;
+    overflow: visible !important; /* Разрешаем выпадающему меню выходить за пределы шапки */
+  }
+
+  .burger-btn {
+    display: flex !important;
+  }
+
+  #navMenu {
+    display: none !important;
+    position: absolute !important;
+    top: 100% !important;
+    left: 0 !important;
+    right: 0 !important;
+    background: rgba(255, 255, 255, 0.98) !important;
+    backdrop-filter: blur(10px) !important;
+    padding: 20px !important;
+    box-shadow: 0 15px 30px rgba(43, 39, 75, 0.15) !important;
+    border-bottom: 3px solid var(--teal) !important;
+    z-index: 9999 !important;
+  }
+
+  /* Когда скрипт добавляет класс .open — жестко включаем показ меню */
+  #navMenu.open {
+    display: block !important;
+  }
+
+  #navMenu ul {
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: center !important;
+    gap: 16px !important;
+  }
+
+  #navMenu ul li a {
+    font-size: 1.15rem !important;
+    display: block !important;
+    padding: 6px 12px !important;
+  }
+}
+/* --- ЛАЙТБОКС (УВЕЛИЧЕНИЕ ФОТО ЗАЛА) --- */
+.hall-item {
+  cursor: zoom-in; /* Показываем курсор увеличения при наведении */
+}
+
+.lightbox {
+  display: none;
+  position: fixed;
+  inset: 0; /* Растягиваем на весь экран (top/right/bottom/left: 0) */
+  background: rgba(43, 39, 75, 0.92);
+  backdrop-filter: blur(8px);
+  z-index: 10000;
+  justify-content: center;
+  align-items: center;
+  padding: 20px;
+  cursor: zoom-out;
+}
+
+.lightbox.active {
+  display: flex;
+  animation: fadeIn 0.25s ease;
+}
+
+.lightbox img {
+  max-width: 92vw;
+  max-height: 88vh;
+  border-radius: 20px;
+  border: 3px solid var(--teal);
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.5);
+  object-fit: contain;
+  cursor: default;
+}
+
+.lightbox-close {
+  position: absolute;
+  top: 20px;
+  right: 30px;
+  font-size: 3rem;
+  color: var(--yellow);
+  line-height: 1;
+  cursor: pointer;
+  transition: transform 0.25s ease, color 0.25s ease;
+}
+
+.lightbox-close:hover {
+  color: var(--pink);
+  transform: scale(1.15);
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
