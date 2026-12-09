@@ -18,12 +18,12 @@ buttons.forEach((btn) => {
   });
 });
 
-const TG_TOKEN = "9132300587:AAHTZgxIQXELtTxWKvTkghXL_T4hwk1CG-U".trim();
-const TG_CHAT_ID = "-1005985974082";
+// Впиши сюда свою полную ссылку Form Endpoint из Formspree (с /f/ и кодом в конце)
+const FORMSPREE_URL = "https://formspree.io/f/xaejqbve";
 
 const bookingForm = document.getElementById("bookingForm");
 if (bookingForm) {
-  bookingForm.addEventListener("submit", function (e) {
+  bookingForm.addEventListener("submit", async function (e) {
     e.preventDefault();
 
     const btn = this.querySelector('button[type="submit"]');
@@ -33,32 +33,27 @@ if (bookingForm) {
     const inputs = this.querySelectorAll("input");
     const select = this.querySelector("select");
 
-    const name = inputs[0].value.trim();
-    const contact = inputs[1].value.trim();
-    const style = select.options[select.selectedIndex].text;
+    const data = {
+      "Ім'я": inputs[0].value.trim(),
+      Контакт: inputs[1].value.trim(),
+      Напрямок: select.options[select.selectedIndex].text,
+    };
 
-    const message =
-      `💃 Нова заявка з сайту DALLIANCE!\n\n` +
-      `👤 Ім'я: ${name}\n` +
-      `📱 Контакт: ${contact}\n` +
-      `🎶 Напрямок: ${style}`;
+    try {
+      await fetch(FORMSPREE_URL, {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+          Accept: "application/json",
+        },
+        body: JSON.stringify(data),
+      });
+    } catch (err) {
+      console.error("Ошибка отправки:", err);
+    }
 
-    const url =
-      "https://api." +
-      "telegram.org/bot" +
-      TG_TOKEN +
-      "/sendMessage?chat_id=" +
-      TG_CHAT_ID +
-      "&text=" +
-      encodeURIComponent(message);
-
-    const tracker = new Image();
-    tracker.src = url;
-
-    setTimeout(() => {
-      this.style.display = "none";
-      document.getElementById("formMessage").style.display = "block";
-    }, 500);
+    this.style.display = "none";
+    document.getElementById("formMessage").style.display = "block";
   });
 }
 
